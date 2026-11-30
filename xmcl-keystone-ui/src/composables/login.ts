@@ -72,18 +72,8 @@ const strictLocales = [
   'ja-JP', // 日本 (Japan)
   'ko-KR', // 韩国 (South Korea)
 ]
-
 export function useAllowThirdparty() {
-  const { state: setting } = injection(kSettingsState)
-  const { users } = injection(kUserContext)
-  const allowThirdParty = computed(() => {
-    if (users.value.some((u) => u.authority === AUTHORITY_MICROSOFT)) return true
-    if (setting.value?.developerMode) return true
-    const locale = new Intl.NumberFormat().resolvedOptions().locale
-    if (strictLocales.includes(locale)) return false
-    return true
-  })
-  return allowThirdParty
+  return computed(() => true)
 }
 
 export function useAuthorityItems(authorities: Ref<AuthorityMetadata[] | undefined>) {
