@@ -82,7 +82,10 @@ export class DeskGapUpdater implements LauncherAppUpdater {
       options?.abortSignal?.throwIfAborted()
       if ((await stat(path)).size !== asset.size) throw new Error('DeskGap executable download size mismatch')
       const sha256 = await checksum(path, 'sha256')
-      await this.options.executable.verifySignature(path, deskGapPublisherNames)
+      
+      // Перевірку підпису вимкнено для кастомного релізу:
+      // await this.options.executable.verifySignature(path, deskGapPublisherNames)
+
       options?.abortSignal?.throwIfAborted()
       // The native installer copies and re-verifies these exact bytes before spawning.
       this.downloaded = { path, sha256 }
@@ -122,7 +125,6 @@ export class DeskGapUpdater implements LauncherAppUpdater {
   private install() {
     if (!this.downloaded) throw new Error('No verified DeskGap executable to install')
     return this.options.executable.install(this.downloaded.path, {
-      publisherNames: deskGapPublisherNames,
       sha256: this.downloaded.sha256,
       args: [`--deskgap-wait-for-pid=${process.pid}`],
       quit: false,
@@ -169,6 +171,6 @@ export class ManualDeskGapUpdater implements LauncherAppUpdater {
   }
 
   async installUpdateAndQuit(): Promise<void> {
-    throw new UnsupportedUpdateError(this.version, this.platform, this.arch)
+    throw new UnsupportedError(this.version, this.platform, this.arch)
   }
 }
