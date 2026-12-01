@@ -15,7 +15,7 @@ export function createDeskGapUpdater(launcher: LauncherApp) {
   const network = session.fromName('xmcl-network')
   return new DeskGapUpdater({
     version: launcher.version,
-    repository: 'Voxelum/x-minecraft-launcher',
+    repository: 'JuniorKLB-2/x-minecraft-launcher',
     directory: join(app.getPath('localData'), 'xmcl-deskgap', 'updates'),
     fetch: (input, init) => network.fetch(input instanceof Request ? input.url : input, init),
     executable: windowsExecutable,
