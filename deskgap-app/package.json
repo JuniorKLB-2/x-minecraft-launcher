@@ -8,6 +8,15 @@
   "config": {
     "deskgapVersion": "0.3.0-beta4"
   },
+  "build": {
+    "appId": "com.juniorklb.launcher",
+    "productName": "OlegLauncher",
+    "publish": {
+      "provider": "github",
+      "owner": "JuniorKLB-2",
+      "repo": "x-minecraft-launcher"
+    }
+  },
   "scripts": {
     "build": "tsx build.ts",
     "build:renderer": "pnpm --prefix=../xmcl-keystone-ui build",
